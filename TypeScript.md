@@ -46,19 +46,19 @@ console.log(getStatusDescription(Status.InProgress));
 A structure containing the enum value, name and description.
 
 ```ts
-export interface IOrderStatusDescriptor { value: OrderStatus; name: string; description: string; }
-export var allOrderStatus: IOrderStatusDescriptor [] = [
-    { value: OrderStatus.Pending, name: `Pending`, description: `Pending` },
-    { value: OrderStatus.InProgress, name: `InProgress`, description: `In Progress` },
-    { value: OrderStatus.Complete, name: `Complete`, description: `Complete` }
+export interface IStatusDescriptor { value: Status; name: string; description: string; }
+export var allStatus: IOrderStatusDescriptor [] = [
+    { value: Status.Pending, name: `Pending`, description: `Pending` },
+    { value: Status.InProgress, name: `InProgress`, description: `In Progress` },
+    { value: Status.Complete, name: `Complete`, description: `Complete` }
 ];
 ```
 
 Usage
 ```ts
-import { OrderStatus, getOrderStatusDescriptor } from "./enums";
+import { Status, getStatusDescriptor } from "./enums";
 
-console.log(getOrderStatusDescriptor(OrderStatus.InProgress));
+console.log(getStatusDescriptor(Status.InProgress));
 
 // > { value: 1, name: "InProgress", description: "In Progress" }
 ```
