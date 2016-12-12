@@ -1,5 +1,13 @@
 # TypeScript
 
+Generates 
+
+## Installation
+
+```ps
+Install-Package EnumGenie.TypeScript
+```
+
 ## Generating
 ```cs
 new EnumGenie()
@@ -7,7 +15,7 @@ new EnumGenie()
     .WriteTo.File("c:\\temp\\enums.ts", cfg => cfg.TypeScript(ts => ts.Declaration().Description().Descriptor()));
 ```
 
-## Configuration
+## Usage
 
 Configuration is done through the `TypeScriptWriterConfig` options.  There are three things can be emitted, the **Declaration**, enum **Description** Methods, and full enum **Descriptor**s.  The default is **Everything**, which does all 3.
 
@@ -30,7 +38,7 @@ var canComplete = (order.status === Status.Pending);
 
 ### Description
 
-Generates methods to get descriptions for an enum value
+Generates methods to get descriptions for an enum value.
 
 Usage
 ```ts
