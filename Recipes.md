@@ -1,5 +1,3 @@
-# Recipes
-
 ## I'm using WebAPI and want all my DTOs to live on the client side
 
 The basic idea is to add a console project to your application which does the following:
