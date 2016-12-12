@@ -13,9 +13,9 @@ The basic idea is to add a console project to your application which does the fo
 ### Show me the code
 
 ```cs
-    public class MyProgram
+    public class Program
     {
-        public static void MyMain()
+        public static void Main()
         {
             var apiTypes = typeof(FooController).Assembly.GetExportedTypes()
                 .Where(t => t.IsSubclassOf(typeof(ApiController)))
