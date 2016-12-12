@@ -8,8 +8,6 @@ The basic idea is to add a console project to your application which does the fo
 1. Uses [TypeLite](http://type.litesolutions.net/) to grab the relevant inputs/outputs
 1. Uses **EnumGenie** to emit all the enums and helpers
 
-### Show me the code
-
 ```cs
     public class Program
     {
