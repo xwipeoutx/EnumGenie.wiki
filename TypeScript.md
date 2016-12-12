@@ -1,5 +1,3 @@
-# TypeScript
-
 Outputs a single TypeScript file with helpful enum helpers.
 
 ## Installation
