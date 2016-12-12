@@ -40,7 +40,7 @@ var canComplete = (order.status === Status.Pending);
 
 Generates methods to get descriptions for an enum value.
 
-Usage
+Usage:
 ```ts
 import { Status, getStatusDescription } from "./enums";
 
@@ -62,7 +62,7 @@ export var allStatus: IOrderStatusDescriptor [] = [
 ];
 ```
 
-Usage
+Usage:
 ```ts
 import { Status, getStatusDescriptor } from "./enums";
 
