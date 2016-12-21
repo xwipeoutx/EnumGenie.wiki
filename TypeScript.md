@@ -53,11 +53,22 @@ A structure containing the enum value, name and description.
 
 ```ts
 export interface IStatusDescriptor { value: Status; name: string; description: string; }
-export var allStatus: IOrderStatusDescriptor [] = [
+export var allStatus: IStatusDescriptor [] = [
     { value: Status.Pending, name: `Pending`, description: `Pending` },
     { value: Status.InProgress, name: `InProgress`, description: `In Progress` },
     { value: Status.Complete, name: `Complete`, description: `Complete` }
 ];
+
+export function getStatusDescriptor(value: Status) {
+    switch (value) {
+        case Status.Pending:
+            return { value: Status.Pending, name: `Pending`, description: `Pending` };
+        case Status.InProgress:
+            return { value: Status.InProgress, name: `InProgress`, description: `In Progress` };
+        case Status.Complete:
+            return { value: Status.Complete, name: `Complete`, description: `Complete` };
+    }
+}
 ```
 
 Usage:
