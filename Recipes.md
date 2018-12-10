@@ -81,3 +81,35 @@ The basic idea is to add a console project to your application which does the fo
         }
     }
 ```
+
+### But I don't like TypeLite
+
+Have you tried [Typescriptr](https://github.com/gkinsman/Typescriptr)? This snippet has a little hack from the default configuration to write enum definitions to the same file as numbers, so the output is compatible with Enum Genie.
+
+```
+    public class Program
+    {
+        public static void Main()
+        {
+            var generator = TypeScriptGenerator.CreateDefault()
+                .WithEnumFormatter(EnumFormatter.ValueNumberEnumFormatter, (type, style) => type.Name)
+                .WithTypeMembers(MemberType.PropertiesAndFields);
+
+            var typesToGenerate = 
+                typeof(IAmWebApi).Assembly.ExportedTypes
+                    .Where(type => type.GetCustomAttribute<ClientTypeAttribute>() != null);
+
+            var result = generator.Generate(typesToGenerate);
+            
+            using(var fs = File.Create("types.d.ts"))
+            using(var tw = new StreamWriter(fs)) {
+                tw.Write(result.Enums.Replace("enum ", "declare enum ") + result.Types);
+            }
+
+            new EnumGenie.EnumGenie()
+                .SourceFrom.Assembly(typeof(IAmWebApi).Assembly)
+                .WriteTo.File("enums.ts", cfg => cfg.TypeScript())
+                .Write();
+        }
+    }
+```
