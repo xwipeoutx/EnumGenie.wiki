@@ -86,7 +86,7 @@ The basic idea is to add a console project to your application which does the fo
 
 Have you tried [Typescriptr](https://github.com/gkinsman/Typescriptr)? This snippet has a little hack from the default configuration to write enum definitions to the same file as numbers, so the output is compatible with Enum Genie.
 
-```
+```cs
     public class Program
     {
         public static void Main()
